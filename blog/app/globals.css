@@ -836,7 +836,7 @@ a, a *, button, [role="button"], summary, label {
   border-bottom: 1px dashed var(--rule); overflow: hidden;
 }
 .foto-statement {
-  margin: 0; padding: 16px 18px; max-width: 62ch;
+  margin: 0 auto; padding: 16px 18px; max-width: 62ch;
   font-size: 0.9rem; line-height: 1.65; color: var(--foreground);
 }
 
@@ -898,11 +898,12 @@ a, a *, button, [role="button"], summary, label {
 /* ── lightbox ── */
 .foto-lb {
   position: fixed; inset: 0; z-index: 60; display: grid; place-items: center;
-  padding: 3vh 2vw; background: rgba(6, 3, 12, 0.9);
+  padding: 3vh 2vw; background: rgba(6, 3, 12, 0.96);
 }
 .foto-lb-win {
   width: min(1180px, 96vw); max-height: 94vh; display: flex; flex-direction: column;
-  background: var(--panel-bg); border: 1px solid var(--panel-brd);
+  /* opaque, not --panel-bg: a modal must occlude the grid behind it */
+  background: var(--background); border: 1px solid var(--panel-brd);
   border-radius: 12px; box-shadow: var(--win-shadow); overflow: hidden;
 }
 .foto-lb-name { letter-spacing: 0.2em; }
@@ -918,7 +919,7 @@ a, a *, button, [role="button"], summary, label {
   position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
   display: grid; place-items: center; width: 34px; height: 34px; cursor: pointer;
   border: 1px solid var(--panel-brd); border-radius: 50%;
-  background: var(--panel-bg); color: var(--foreground);
+  background: var(--background); color: var(--foreground);
 }
 .foto-nav:hover { background: color-mix(in srgb, var(--sakura) 30%, var(--panel-bg)); }
 .foto-nav.left { left: 10px; }

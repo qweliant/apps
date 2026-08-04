@@ -34,11 +34,18 @@ export const metadata: Metadata = {
   referrer: "no-referrer",
   alternates: {
     types: {
+      // These must match real routes. This previously advertised
+      // /blog/index.xml, which has never existed — readers followed it
+      // faithfully and 404'd (118 hits in one window). The old path is kept
+      // alive by a redirect in next.config.ts for anyone already subscribed.
       "application/rss+xml": [
-        {
-          title: "Optimal Frequencies",
-          url: "https://qwelian.com/blog/index.xml",
-        },
+        { title: "Optimal Frequencies", url: "https://qwelian.com/posts/rss.xml" },
+      ],
+      "application/atom+xml": [
+        { title: "Optimal Frequencies (Atom)", url: "https://qwelian.com/posts/atom.xml" },
+      ],
+      "application/feed+json": [
+        { title: "Optimal Frequencies (JSON Feed)", url: "https://qwelian.com/posts.json" },
       ],
     },
   },

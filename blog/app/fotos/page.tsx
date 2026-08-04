@@ -127,7 +127,6 @@ function Lightbox({
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
       className="foto-lb"
       onClick={onClose}
       role="dialog"
@@ -257,16 +256,20 @@ export default function FotosPage() {
         </AnimatePresence>
       </section>
 
-      <AnimatePresence>
-        {selected && (
-          <Lightbox
-            photo={selected}
-            onClose={() => setSelected(null)}
-            onNext={() => step(1)}
-            onPrevious={() => step(-1)}
-          />
-        )}
-      </AnimatePresence>
+      {/* Deliberately NOT wrapped in AnimatePresence. Its direct child here is a
+          custom component, not a motion element, so it never receives the
+          exit-complete signal — the dialog mounts and then cannot be dismissed
+          by Escape, the close button, or the backdrop. That bug shipped. The
+          fade-in still comes from the motion.div inside; only the fade-out is
+          given up, which is a fair trade for a dialog that closes. */}
+      {selected && (
+        <Lightbox
+          photo={selected}
+          onClose={() => setSelected(null)}
+          onNext={() => step(1)}
+          onPrevious={() => step(-1)}
+        />
+      )}
     </div>
   );
 }

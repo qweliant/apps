@@ -21,6 +21,26 @@ const nextConfig: NextConfig = {
   images: {
     domains: ["images.unsplash.com"],
   },
+  /**
+   * Feed aliases. `/blog/index.xml` was advertised by the site's own
+   * autodiscovery tag for a long time and 404'd — anyone who subscribed
+   * during that period has it saved in their reader, so it has to keep
+   * resolving even though the tag now points at the real route.
+   * The rest are the paths readers and aggregators try by convention.
+   */
+  async redirects() {
+    const rss = "/posts/rss.xml";
+    return [
+      { source: "/blog/index.xml", destination: rss, permanent: true },
+      { source: "/index.xml", destination: rss, permanent: true },
+      { source: "/feed", destination: rss, permanent: true },
+      { source: "/feed.xml", destination: rss, permanent: true },
+      { source: "/rss", destination: rss, permanent: true },
+      { source: "/rss.xml", destination: rss, permanent: true },
+      { source: "/atom.xml", destination: "/posts/atom.xml", permanent: true },
+      { source: "/feed.json", destination: "/posts.json", permanent: true },
+    ];
+  },
   experimental: {
     mdxRs: true,
   },
