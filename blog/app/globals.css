@@ -617,11 +617,184 @@ a, a *, button, [role="button"], summary, label {
 }
 .win-title { display: flex; align-items: center; gap: 0.45em; font-weight: 700; }
 .win-btns { display: flex; gap: 5px; flex-shrink: 0; }
-.win-btns i {
-  width: 15px; height: 14px; display: grid; place-items: center; font-style: normal;
+.win-btns button {
+  width: 17px; height: 16px; display: grid; place-items: center; font-style: normal;
   font-size: 0.58rem; line-height: 1; border: 1px solid var(--panel-brd);
   border-radius: 3px; background: rgba(255, 255, 255, 0.28); color: var(--bar-ink);
+  cursor: pointer; padding: 0; font-family: inherit;
+  transition: background 0.12s ease, transform 0.12s ease;
 }
+/* the targets are tiny for a fingertip — give touch pointers a real one */
+@media (pointer: coarse) {
+  .win-btns { gap: 8px; }
+  .win-btns button { width: 26px; height: 24px; font-size: 0.7rem; }
+}
+.win-btns button:hover { background: rgba(255, 255, 255, 0.6); transform: translateY(-1px); }
+.win-btns button:active { transform: translateY(0); }
+.win-btns button:focus-visible {
+  outline: 2px solid var(--deep-pink); outline-offset: 2px;
+}
+.win-btns .win-x:hover { background: var(--deep-pink); color: #fff; }
+@media (prefers-reduced-motion: reduce) {
+  .win-btns button { transition: none; }
+  .win-btns button:hover { transform: none; }
+}
+[hidden] { display: none !important; }
+
+/* a collapsed window is just its titlebar */
+.win[data-state="collapsed"] { box-shadow: none; }
+.win[data-state="collapsed"] .win-bar { border-bottom: 0; }
+
+/* ── maximize (desktop only; the button is not rendered under 768px) ── */
+.win-backdrop {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(10, 4, 18, 0.62); backdrop-filter: blur(3px);
+}
+.win-max {
+  position: fixed; inset: 5vh 5vw; z-index: 210;
+  display: flex; flex-direction: column;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+}
+.win-max > .win-bar { flex: 0 0 auto; }
+.win-max > .win-body {
+  flex: 1 1 auto; overflow-y: auto;
+  max-height: none; padding: 22px clamp(22px, 5vw, 60px);
+}
+/* a maximized panel has the room to drop the inner scroll boxes */
+.win-max .lb-threads, .win-max .lb-green { gap: 22px; }
+body.win-locked { overflow: hidden; }
+
+/* ── "you closed some windows" chip ──
+   bottom-RIGHT on purpose: .lb-player docks bottom-left, and though the player
+   is parked right now it comes back the moment the OST is hosted somewhere. */
+.win-restore {
+  position: fixed; right: 14px; bottom: 14px; z-index: 120;
+  max-width: calc(100vw - 28px);
+  display: flex; align-items: center; gap: 7px; cursor: pointer;
+  font-family: var(--mono2); font-size: 0.6rem; letter-spacing: 0.04em;
+  padding: 8px 12px; border-radius: 8px;
+  border: 1px dashed var(--panel-brd); background: var(--panel-bg);
+  color: var(--ink); box-shadow: var(--win-shadow);
+  backdrop-filter: blur(6px);
+}
+.win-restore span { color: var(--sakura); }
+.win-restore:hover { border-style: solid; border-color: var(--deep-pink); }
+.win-restore:focus-visible { outline: 2px solid var(--deep-pink); outline-offset: 2px; }
+/* past two thirds gone, the chip starts fidgeting */
+.win-restore[data-fret] { animation: win-fret 2.2s ease-in-out infinite; }
+@keyframes win-fret {
+  0%, 88%, 100% { transform: rotate(0deg); }
+  92% { transform: rotate(-2.5deg); }
+  96% { transform: rotate(2.5deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .win-restore[data-fret] { animation: none; border-color: var(--deep-pink); }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   THE HELLMOUTH — every window on the page is closed.
+   Nested rings, each rotated a little further than its parent, so the
+   compounding transforms read as a throat going down forever.
+   ═══════════════════════════════════════════════════════════════════ */
+.hellmouth {
+  position: fixed; inset: 0; z-index: 300;
+  display: grid; place-items: center; overflow: hidden;
+  background: radial-gradient(ellipse at center, #2a0a24 0%, #12040f 45%, #050208 100%);
+}
+.maw {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  /* the turn and the swell are separate so the throat breathes while it spins */
+  animation: maw-turn 34s linear infinite, maw-breathe 11s ease-in-out infinite;
+}
+/* each ring is squashed, twisted and shrunk relative to its parent — the
+   transforms compound down the nesting, so 18 of them read as a spiral throat
+   rather than 18 concentric circles */
+.maw-ring {
+  width: 82vmin; height: 82vmin;
+  border-radius: 44% 56% 49% 51% / 53% 46% 54% 47%;
+  border-style: solid;
+  border-width: calc(0.5px + var(--d) * 0.08px);
+  border-color: hsl(
+    calc(322 - var(--d) * 5) 88% 66%
+    / calc(0.06 + var(--d) * 0.05)
+  );
+  display: grid; place-items: center;
+  transform: rotate(13deg) scale(0.865) skewX(1.5deg);
+  box-shadow: inset 0 0 26px rgba(255, 77, 148, 0.05);
+}
+/* the gullet: everything past here is just dark */
+.maw-eye {
+  width: 26vmin; height: 26vmin; border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(255, 77, 148, 0.5) 0%, rgba(90, 8, 52, 0.85) 42%, #05010a 78%);
+  animation: maw-pulse 4.6s ease-in-out infinite;
+}
+/* the second throat: slower, wider, turning the other way */
+.maw-under {
+  animation: maw-turn-back 47s linear infinite, maw-breathe 17s ease-in-out infinite;
+  opacity: 0.5;
+}
+.maw-under .maw-ring {
+  transform: rotate(-9deg) scale(0.885) skewY(2deg);
+  border-radius: 52% 48% 55% 45% / 47% 54% 46% 53%;
+}
+.maw-under .maw-eye { display: none; }
+@keyframes maw-turn-back { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .maw-under { animation: none; } }
+
+/* vignette — the edges close in */
+.hellmouth::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at center, transparent 26%, rgba(5, 1, 8, 0.82) 82%);
+}
+@keyframes maw-turn { to { transform: rotate(-360deg); } }
+@keyframes maw-breathe {
+  0%, 100% { scale: 1; }
+  50% { scale: 1.16; }
+}
+@keyframes maw-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.18); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .maw, .maw-eye { animation: none; }
+}
+
+.hell-copy {
+  position: relative; z-index: 2; text-align: center;
+  padding: 30px; max-width: 34rem;
+  /* a soft pool of dark so the pleas stay readable over the rings */
+  background: radial-gradient(ellipse at center, rgba(5, 1, 8, 0.86) 38%, transparent 76%);
+}
+.hell-count {
+  font-family: var(--mono2); font-size: 0.6rem; letter-spacing: 0.3em;
+  text-transform: uppercase; color: rgba(255, 133, 179, 0.55); margin: 0 0 18px;
+}
+.hell-pleas { list-style: none; margin: 0 0 26px; padding: 0; display: grid; gap: 10px; }
+.hell-pleas li {
+  font-family: var(--disp); font-size: clamp(1rem, 3.4vw, 1.5rem);
+  line-height: 1.3; color: #ffd9ec; text-shadow: 0 0 18px rgba(255, 77, 148, 0.5);
+  animation: hell-in 0.7s ease both;
+}
+@keyframes hell-in { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .hell-pleas li { animation: none; } }
+
+.hell-restore {
+  font-family: var(--disp); font-weight: 700; font-size: 1rem; cursor: pointer;
+  padding: 12px 26px; border-radius: 999px; color: #2a0a24;
+  background: linear-gradient(90deg, var(--sakura), var(--lavender));
+  border: 0; box-shadow: 0 0 32px rgba(255, 133, 179, 0.55);
+}
+.hell-restore:hover { filter: brightness(1.08); }
+.hell-restore:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.hell-foot {
+  margin: 20px 0 0; font-size: 0.78rem; line-height: 1.7;
+  color: rgba(255, 217, 236, 0.66);
+}
+.hell-foot a { color: var(--sakura); text-decoration: underline; text-decoration-style: dotted; }
+.hell-esc { display: block; font-family: var(--mono2); font-size: 0.6rem; opacity: 0.6; margin-top: 6px; }
+
 .win-body { padding: 14px; }
 .win-body a { color: var(--link); text-decoration: none; }
 .win-body a:hover { color: var(--link-hover); text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px; }

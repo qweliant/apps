@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fredoka, Nunito, Geist_Mono, Lora } from "next/font/google";
 import "./globals.css";
 import Link from "next/link";
+import { WindowProvider } from "./components/WindowManager";
 // player parked for now — the OST file is too big for git; re-mount when hosted elsewhere
 
 const fredoka = Fredoka({
@@ -61,6 +62,7 @@ export default function RootLayout({
       <body
         className={`${fredoka.variable} ${nunito.variable} ${geistMono.variable} ${lora.variable} antialiased font-nunito`}
       >
+        <WindowProvider>
         <header className="lb-topbar">
           <nav className="container mx-auto flex flex-wrap items-center justify-between gap-y-2 px-4 py-2.5">
             <Link
@@ -142,6 +144,7 @@ export default function RootLayout({
             — share &amp; adapt with credit.
           </p>
         </footer>
+        </WindowProvider>
       </body>
     </html>
   );
