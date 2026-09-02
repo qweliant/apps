@@ -7,6 +7,8 @@ import Link from "next/link";
 import PretextEditor from "@/app/components/PretextEditor";
 import LatencyBench from "@/app/components/LatencyBench";
 import Win from "@/app/components/Win";
+import KindChip from "@/app/components/KindChip";
+import { getAllPosts, getThreads } from "@/lib/functions";
 
 // Components available to every post's MDX.
 const mdxComponents = { PretextEditor, LatencyBench };
@@ -52,6 +54,14 @@ export default async function Page({ params }: { params: PostParams }) {
 
   try {
     const fileContent = fs.readFileSync(filePath, "utf8");
+    const posts = await getAllPosts();
+    const post = posts.find((p) => p.slug === slug);
+    const thread = post?.thread
+      ? (await getThreads()).find((t) => t.id === post.thread)
+      : undefined;
+    const step = thread?.posts.findIndex((p) => p.slug === slug) ?? -1;
+    const next = thread && step >= 0 ? thread.posts[step + 1] : undefined;
+
     const { content } = await compileMDX<{ date: string }>({
       source: fileContent,
       components: mdxComponents,
@@ -68,9 +78,37 @@ export default async function Page({ params }: { params: PostParams }) {
           <article className="post-prose prose lg:prose-lg max-w-none">
             {content}
           </article>
+          {post && (
+            <div
+              className="mt-8 pt-4"
+              style={{ borderTop: "1px dashed var(--rule)" }}
+            >
+              <div className="post-tax">
+                <KindChip kind={post.kind} />
+                {post.tags.map((tag) => (
+                  <span key={tag} className="tx-tag">
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+              {thread && step >= 0 && (
+                <p className="post-thread">
+                  <span aria-hidden>⛓</span> part {step + 1} of {thread.posts.length}{" "}
+                  in <b>{thread.name}</b>.{" "}
+                  {next ? (
+                    <>
+                      next it goes to{" "}
+                      <Link href={`/posts/${next.slug}`}>{next.title}</Link>.
+                    </>
+                  ) : (
+                    <>this is where the chain currently ends.</>
+                  )}
+                </p>
+              )}
+            </div>
+          )}
           <p
-            className="win-note mt-8 pt-4 mb-0"
-            style={{ borderTop: "1px dashed var(--rule)" }}
+            className="win-note mt-6 mb-0"
           >
             © {new Date().getFullYear()} Qwelian Tanner · Licensed{" "}
             <a

@@ -21,7 +21,6 @@ dist
 build
 
 # misc
-*.DS_Store
 *.pem
 
 # debug
@@ -48,6 +47,15 @@ dump.rdb
 # turbo
 .turbo
 
-.DS_Store
-
 .claude/
+
+# macOS / editor cruft
+# NOTE: these only apply to UNTRACKED files. .DS_Store was committed once and
+# so kept showing up in `git status` no matter what was listed here — it had to
+# be `git rm --cached`'d before any of this took effect.
+.DS_Store
+**/.DS_Store
+._*
+.AppleDouble
+.LSOverride
+Thumbs.db

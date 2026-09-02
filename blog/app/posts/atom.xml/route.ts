@@ -27,7 +27,11 @@ export async function GET() {
         title: post.title ?? "",
         link: `https://qwelian.com/posts/${post.slug}`,
         date: new Date(post.date),
-        description: html,
+        // full text stays the content; the blurb is the summary readers scan
+        description: post.blurb || undefined,
+        content: html,
+        // the frontmatter taxonomy, so a reader can filter the feed too
+        category: [post.kind, ...post.tags].map((name) => ({ name })),
       });
     })
   );

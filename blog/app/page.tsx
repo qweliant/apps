@@ -13,11 +13,12 @@ import {
   SiBun,
   SiSqlite,
 } from "react-icons/si";
-import { getAllPosts } from "@/lib/functions";
+import { getAllPosts, getThreads } from "@/lib/functions";
 import Win from "./components/Win";
 import Marquee from "./components/Marquee";
 import VisitorCounter from "./components/VisitorCounter";
 import Newsletter from "./components/Newsletter";
+import KindChip from "./components/KindChip";
 import { listPublicAssets } from "@/lib/assets";
 
 type Project = {
@@ -101,20 +102,131 @@ const seedlings = [
     icon: "🌻",
     title: "Digital IP, Crypto, and the Human Factor",
     note: "ownership, privacy, and governance beyond ideological extremes. i'm four drafts deep though so pray for me",
+    stage: 3,
   },
   {
     icon: "🌱",
     title: "SATIRE: The Black Tubi Pipeline",
     note: "when is satire satire? signifyin', Quan Millz, and black media archetypes",
+    stage: 1,
   },
   {
     icon: "🌱",
     title: "The Commoditization of Health Data",
     note: "23andMe went bankrupt making your genome a liquid asset…",
+    stage: 2,
+  },
+  {
+    icon: "🌱",
+    title: "The Undiscovered Self pt. 3",
+    note: "stalled on Ortega y Gasset. jung got me to the shadow, but not to what a people does with one",
+    stage: 1,
   },
 ];
 
+/**
+ * The other half of the greenhouse. A seedling is a shape; these are the ones
+ * that got turned over long enough that i will defend the sentence. Each is the
+ * flat claim, and the post is the receipt.
+ */
+const takenRoot = [
+  {
+    claim:
+      "a simulation of cognition is not cognition. taking a turtle out and calling it a duck",
+    slug: "Dont_Let_the_Medium_Dictate_a_Purpose_for_the_Message",
+  },
+  {
+    claim:
+      "power has no throne. so build the institution where emperors get wrecked, not the one where they get elected",
+    slug: "Emperor_Hostage_Despot",
+  },
+  {
+    claim:
+      "perception is virtual. technology is the artifact left over when lived experience gets mapped onto a medium",
+    slug: "Where_to_go_from_here",
+  },
+  {
+    claim:
+      "the individual is the only exception to the statistical rule, and the shadow is the door to it",
+    slug: "The_Undiscovered_Self_pt_2",
+  },
+  {
+    claim:
+      "we should probably stop racializing each other. antiracism is an institutional practice or it is nothing",
+    slug: "Notes_on_Being_Black_and_100_Amazing_Facts_About_the_Negro",
+  },
+  {
+    claim: "an alarm that only beeps in the room is not a safety net",
+    slug: "Building_an_Open-Source_Safety_Net_for_Home_Hemodialysis",
+  },
+];
+
+/**
+ * Link roll. `for` names the thing on this site the link actually holds up —
+ * an essay whose argument leans on it, or a seedling it is evidence for. No
+ * wikipedia, no dead links; every URL here resolves as of 09.01.26.
+ */
 const linkRoll = [
+  {
+    title: "she bon",
+    url: "https://hackaday.io/project/158886-she-bon",
+    note: "sarah petkus builds body-borne sensors for arousal and publishes the schematics. the whole open-source answer to “whose body data, read by whom”",
+    weight: "the commoditization of health data",
+  },
+  {
+    title: "being and the screen",
+    url: "https://mitpress.mit.edu/9780262043168/being-and-the-screen/",
+    note: "vial's ontophany — technologies are not tools, they are structures of perception. the load-bearing beam under my third answer",
+    weight: "where to go from here",
+  },
+  {
+    title: "the solid project",
+    url: "https://solidproject.org/",
+    note: "berners-lee's pods. what owning your data looks like when it isn't a coin",
+    weight: "digital IP, crypto, and the human factor",
+  },
+  {
+    title: "revolutions podcast",
+    url: "https://revolutionspodcast.com/",
+    note: "mike duncan, all of it. the napoleon arc is the reason i stopped shitting on france",
+    weight: "emperor, hostage, despot!",
+  },
+  {
+    title: "the welfare queen experiment",
+    url: "https://niemanreports.org/the-welfare-queen-experiment/",
+    note: "how one woman got turned into a national myth by a reporting incentive. the mechanism, documented",
+    weight: "a rant on the genetic lottery",
+  },
+  {
+    title: "history of philosophy without any gaps — egypt",
+    url: "https://historyofphilosophy.net/egypt",
+    note: "peter adamson starting where the canon usually declines to",
+    weight: "notes on being black",
+  },
+  {
+    title: "save the archive",
+    url: "https://www.savethearchive.com/NewsLeaders",
+    note: "the NYT, the Atlantic and USA Today are blocking the wayback machine from preserving their journalism. sign it",
+    weight: "rocket league & stewardship",
+  },
+  {
+    title: "living luminously",
+    url: "https://www.lesswrong.com/s/ynMFrq9K5iNMfSZNg/p/9o3Cjjem7AbmmZfBs",
+    note: "alicorn. the sequence that sent me on the whole mental-health thing, and the app is named after it",
+    weight: "i over engineered a journal",
+  },
+  {
+    title: "metr: ai and experienced devs",
+    url: "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/",
+    note: "measured instead of vibed — devs were slower with the tools and certain they were faster. keep it near any AGI conversation",
+    weight: "don't let the medium dictate",
+  },
+  {
+    title: "sophie debenedetto",
+    url: "https://sophiedebenedetto.com/",
+    note: "the elixir + liveview writing that made the dialysis monitor buildable by one person",
+    weight: "an open-source safety net",
+  },
   {
     title: "dougengelbart.org",
     url: "https://www.dougengelbart.org/content/view/138",
@@ -226,6 +338,24 @@ const snacks = ["truffle chips", "cornflake chocolate", "spinach dip", "Reese's"
 const plants = ["bee balm", "st john's wort", "thai hibiscus", "seneca sunflowers", "magnolia grandiflora"];
 
 /**
+ * Ripeness. Three pips, filled by `stage` — how far a seedling has actually
+ * gotten, so "four drafts deep" and "one sentence in a note" don't sit on the
+ * page looking like the same commitment.
+ */
+function Ripeness({ stage }: { stage: number }) {
+  return (
+    <span className="ripeness" title={`stage ${stage} of 3`}>
+      <span className="sr-only">stage {stage} of 3</span>
+      {[1, 2, 3].map((n) => (
+        <i key={n} className={n <= stage ? "on" : ""} aria-hidden>
+          {n <= stage ? "◉" : "○"}
+        </i>
+      ))}
+    </span>
+  );
+}
+
+/**
  * A "stuff i like" panel. Each category carries its own accent from the site
  * palette, threaded to the chips as --accent so the six boxes read as six
  * distinct collections instead of six identical grey lists.
@@ -273,6 +403,10 @@ function FaveWin({
 
 export default async function Home() {
   const posts = await getAllPosts();
+  const postThreads = await getThreads();
+  // "taken root" quotes a claim and links the post that argues it; look the
+  // post up so a renamed or deleted essay drops its link instead of 404ing.
+  const bySlug = new Map(posts.map((p) => [p.slug, p]));
   const blinkies = listPublicAssets("buttons/blinkies");
   const stamps = listPublicAssets("buttons/stamps");
   // stamps used in the "i endorse" box (left rail) shouldn't repeat in the wall
@@ -368,15 +502,24 @@ export default async function Home() {
                       {post.title}
                     </h3>
                   </Link>
-                  <p className="text-[0.68rem] text-[var(--bluebell)] italic mt-0.5">
-                    {post.date
-                      ? new Date(post.date).toLocaleDateString("en-US", {
-                          year: "numeric",
-                          month: "short",
-                          day: "numeric",
-                        })
-                      : ""}
-                  </p>
+                  {post.blurb && <p className="tx-blurb">{post.blurb}</p>}
+                  <div className="tx-meta">
+                    <KindChip kind={post.kind} />
+                    <span className="tx-date">
+                      {post.date
+                        ? new Date(post.date).toLocaleDateString("en-US", {
+                            year: "numeric",
+                            month: "short",
+                            day: "numeric",
+                          })
+                        : ""}
+                    </span>
+                    {post.tags.slice(0, 3).map((tag) => (
+                      <span key={tag} className="tx-tag">
+                        #{tag}
+                      </span>
+                    ))}
+                  </div>
                 </li>
               ))}
             </ul>
@@ -401,28 +544,113 @@ export default async function Home() {
 
           <FaveWin emblem="▷" name="movies" accent="var(--deep-pink)" items={movies} />
 
-          <Win title={<>⌱ seedlings</>}>
+          <Win title={<>⌱ the greenhouse</>}>
             <p className="win-note">
-              not essays, yet they are things i keep turning
-              over.
+              two beds. on the left, shapes i keep turning over. on the right,
+              the ones i turned over long enough to say flat out — the post is
+              the receipt. ⋆｡°✩
             </p>
-            <ul className="lb-seed">
-              {seedlings.map((s) => (
-                <li key={s.title}>
-                  <span className="ic">{s.icon}</span>
-                  <div>
-                    <div className="t">{s.title}</div>
-                    <div className="n">{s.note}</div>
-                  </div>
-                </li>
+            <div className="lb-green">
+              <div className="bed">
+                <h3 className="bed-h">
+                  <span aria-hidden>🌱</span> seedlings
+                  <span className="bed-n">{seedlings.length}</span>
+                </h3>
+                <p className="bed-sub">still a shape, not an argument.</p>
+                <ul className="lb-seed">
+                  {seedlings.map((s) => (
+                    <li key={s.title}>
+                      <span className="ic">{s.icon}</span>
+                      <div>
+                        <div className="t">
+                          {s.title} <Ripeness stage={s.stage} />
+                        </div>
+                        <div className="n">{s.note}</div>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="bed rooted">
+                <h3 className="bed-h">
+                  <span aria-hidden>🌳</span> taken root
+                  <span className="bed-n">{takenRoot.length}</span>
+                </h3>
+                <p className="bed-sub">i will defend the sentence.</p>
+                <ul className="lb-root">
+                  {takenRoot.map((r) => {
+                    const post = bySlug.get(r.slug);
+                    return (
+                      <li key={r.slug}>
+                        <p className="claim">{r.claim}</p>
+                        {post && (
+                          <Link href={`/posts/${r.slug}`} className="src">
+                            ↳ {post.title}
+                          </Link>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            </div>
+            <p className="lb-soil" aria-hidden>
+              ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+            </p>
+          </Win>
+
+          <Win id="threads" title={<>⛓ threads</>}>
+            <p className="win-note">
+              posts that build on one another, in the order they were written.
+              read the beats down the rail and you get the argument without me.
+              ₊˚⊹
+            </p>
+            <div className="lb-threads">
+              {postThreads.map((t, i) => (
+                <details
+                  key={t.id}
+                  className="thr"
+                  open={i === 0}
+                  style={{ "--accent": t.accent } as CSSProperties}
+                >
+                  <summary className="thr-h">
+                    <span className="thr-em" aria-hidden>
+                      {t.emblem}
+                    </span>
+                    {t.name}
+                    <span className="thr-n">{t.posts.length} posts</span>
+                  </summary>
+                  <p className="thr-blurb">{t.blurb}</p>
+                  <ol className="thr-chain">
+                    {t.posts.map((post, i) => (
+                      <li key={post.slug}>
+                        <span className="step" aria-hidden>
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <div className="body">
+                          <Link href={`/posts/${post.slug}`} className="t">
+                            {post.title}
+                          </Link>
+                          <span className="yr">
+                            {post.date ? new Date(post.date).getFullYear() : ""}
+                          </span>
+                          <p className="beat">{post.beat}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                  {t.open && <p className="thr-open">◌ {t.open}</p>}
+                </details>
               ))}
-            </ul>
+            </div>
           </Win>
 
           <Win title={<>⌘ link roll</>} bodyClassName="win-body win-scroll">
             <p className="win-note">
-              places that informed the way i think. click around, donate where
-              you can.
+              places that informed the way i think. where one of them is
+              actually holding up something i said here, it says so underneath.
+              click around, donate where you can. ✧
             </p>
             <ul className="lb-roll">
               {linkRoll.map((link) => (
@@ -432,6 +660,12 @@ export default async function Home() {
                     {link.title}
                   </a>
                   <span className="n">— {link.note}</span>
+                  {link.weight && (
+                    <span className="wt">
+                      <i aria-hidden>⚖</i> carries weight for{" "}
+                      <b>{link.weight}</b>
+                    </span>
+                  )}
                 </li>
               ))}
             </ul>

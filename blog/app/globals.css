@@ -938,3 +938,199 @@ a, a *, button, [role="button"], summary, label {
   .foto-tab, .foto-frame, .foto-veil, .foto-cap { transition: none; }
   .foto-tab:hover, .foto-frame:hover { transform: none; }
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   TAXONOMY + THREADS — the categorization layer.
+   Posts declare kind/tags/thread in frontmatter (lib/taxonomy.ts owns the
+   labels and accents); these are the surfaces that render them.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── kind chip ── */
+.kind-chip {
+  display: inline-flex; align-items: center; gap: 0.35em;
+  font-family: var(--mono2); font-size: 0.54rem; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 2px 6px; border-radius: 2px;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--panel-brd));
+  border-left: 3px solid color-mix(in srgb, var(--accent) 80%, transparent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--slot-bg));
+  color: color-mix(in srgb, var(--accent) 40%, var(--ink));
+  white-space: nowrap;
+}
+.kind-chip i { font-style: normal; font-size: 1.05em; line-height: 1; }
+@media (prefers-color-scheme: dark) { .kind-chip { color: var(--accent); } }
+
+/* ── latest transmissions: blurb + meta row ── */
+.tx-blurb { font-size: 0.74rem; line-height: 1.5; color: var(--muted-text); margin: 4px 0 0; }
+.tx-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 7px; }
+.tx-date {
+  font-family: var(--mono2); font-size: 0.58rem; letter-spacing: 0.06em;
+  color: color-mix(in srgb, var(--bluebell) 40%, var(--ink));
+}
+@media (prefers-color-scheme: dark) { .tx-date { color: var(--bluebell); } }
+.tx-tag {
+  font-family: var(--mono2); font-size: 0.54rem; letter-spacing: 0.04em;
+  color: var(--muted-text); opacity: 0.85;
+}
+
+/* ── the greenhouse: seedlings (unripe) vs taken root (defensible) ── */
+.lb-green { display: grid; gap: 16px; }
+@media (min-width: 640px) { .lb-green { grid-template-columns: 1fr 1fr; gap: 18px; } }
+.lb-green .bed { display: grid; gap: 4px; align-content: start; }
+.lb-green .bed-h {
+  display: flex; align-items: baseline; gap: 0.45em; margin: 0;
+  font-family: var(--disp); font-weight: 700; font-size: 0.92rem;
+  letter-spacing: 0.04em; color: var(--sakura);
+}
+.lb-green .bed-n {
+  margin-left: auto; font-family: var(--mono2); font-size: 0.6rem;
+  font-weight: 400; opacity: 0.6; font-variant-numeric: tabular-nums;
+}
+.lb-green .bed-sub {
+  margin: 0 0 7px; font-size: 0.68rem; font-style: italic; color: var(--muted-text);
+}
+/* the rooted bed gets a rule between the two beds on wide screens */
+@media (min-width: 640px) {
+  .lb-green .bed.rooted { border-left: 1px dashed var(--rule); padding-left: 18px; }
+}
+
+/* ripeness pips — how many drafts deep, not decoration */
+.ripeness { display: inline-flex; gap: 2px; margin-left: 0.4em; vertical-align: 1px; }
+.ripeness i { font-style: normal; font-size: 0.5rem; line-height: 1; color: var(--muted-text); opacity: 0.5; }
+.ripeness i.on { color: color-mix(in srgb, var(--mint) 45%, var(--ink)); opacity: 1; }
+@media (prefers-color-scheme: dark) { .ripeness i.on { color: var(--mint); } }
+
+.lb-root { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.lb-root li {
+  border: 1px dashed var(--rule); border-left: 3px solid color-mix(in srgb, var(--mint) 60%, transparent);
+  border-radius: 8px; padding: 9px 11px; background: var(--slot-bg);
+}
+.lb-root .claim { margin: 0; font-size: 0.78rem; line-height: 1.5; color: var(--foreground); }
+.lb-root .src {
+  display: inline-block; margin-top: 5px;
+  font-family: var(--mono2); font-size: 0.58rem; letter-spacing: 0.03em;
+}
+.lb-soil {
+  margin: 14px 0 0; overflow: hidden; white-space: nowrap;
+  font-family: var(--mono2); font-size: 0.6rem; line-height: 1;
+  color: var(--rule); opacity: 0.7; user-select: none;
+}
+
+/* ── threads: chains of posts that build on one another ── */
+.lb-threads { display: grid; gap: 10px; }
+.lb-threads .thr {
+  border: 1px dashed var(--rule); border-radius: 8px; padding: 10px 12px;
+  background: var(--slot-bg);
+  border-left: 3px solid color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.lb-threads .thr[open] { padding-bottom: 13px; }
+.lb-threads .thr-h {
+  display: flex; align-items: baseline; gap: 0.45em; margin: 0; cursor: pointer;
+  font-family: var(--disp); font-weight: 700; font-size: 0.95rem; letter-spacing: 0.03em;
+  color: color-mix(in srgb, var(--accent) 45%, var(--bar-ink));
+  list-style: none;
+}
+/* replace the native marker with a twisty that matches the chrome */
+.lb-threads .thr-h::-webkit-details-marker { display: none; }
+.lb-threads .thr-h::after {
+  content: "▸"; margin-left: 0.4em; font-size: 0.75em; opacity: 0.55;
+  transition: transform 0.15s ease; display: inline-block;
+}
+.lb-threads .thr[open] > .thr-h::after { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) {
+  .lb-threads .thr-h::after { transition: none; }
+}
+.lb-threads .thr-blurb { margin-top: 7px; }
+@media (prefers-color-scheme: dark) {
+  .lb-threads .thr-h { color: var(--accent); }
+  .lb-threads .thr-em { text-shadow: 0 0 8px currentColor; }
+}
+.lb-threads .thr-n {
+  margin-left: auto; order: 1; font-family: var(--mono2); font-size: 0.58rem;
+  font-weight: 400; opacity: 0.6; font-variant-numeric: tabular-nums;
+}
+.lb-threads .thr-blurb {
+  margin: 0 0 9px; font-size: 0.72rem; font-style: italic; line-height: 1.55;
+  color: var(--muted-text);
+}
+
+/* the chain itself — a rail down the left with a numbered step per post */
+.lb-threads .thr-chain {
+  list-style: none; margin: 0; padding: 0 0 0 3px; display: grid; gap: 12px;
+  border-left: 2px solid color-mix(in srgb, var(--accent) 32%, transparent);
+}
+.lb-threads .thr-chain li {
+  display: grid; grid-template-columns: auto 1fr; gap: 9px;
+  align-items: start; padding-left: 11px; position: relative;
+}
+/* the node on the rail */
+.lb-threads .thr-chain li::before {
+  content: ""; position: absolute; left: -6px; top: 6px;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 70%, var(--background));
+  border: 1px solid color-mix(in srgb, var(--accent) 85%, transparent);
+}
+.lb-threads .step {
+  font-family: var(--mono2); font-size: 0.6rem; font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--accent) 55%, var(--muted-text)); padding-top: 2px;
+}
+.lb-threads .thr-chain .body { display: grid; gap: 2px; }
+.lb-threads .thr-chain .t {
+  font-family: var(--disp); font-weight: 600; font-size: 0.85rem; line-height: 1.25;
+  color: var(--sakura);
+}
+.lb-threads .thr-chain .yr {
+  font-family: var(--mono2); font-size: 0.55rem; letter-spacing: 0.08em; color: var(--muted-text);
+}
+.lb-threads .thr-chain .beat {
+  margin: 2px 0 0; font-size: 0.73rem; line-height: 1.55; color: var(--foreground); opacity: 0.9;
+}
+/* an honest note that the chain is not finished */
+.lb-threads .thr-open {
+  margin: 9px 0 0; font-family: var(--mono2); font-size: 0.6rem; letter-spacing: 0.02em;
+  color: var(--muted-text); font-style: italic;
+}
+
+/* ── link roll: what a link is actually holding up ── */
+.lb-roll .wt {
+  flex-basis: 100%; margin-top: 2px; padding-left: 1.6em;
+  font-family: var(--mono2); font-size: 0.56rem; letter-spacing: 0.02em;
+  color: var(--muted-text);
+}
+.lb-roll .wt i {
+  font-style: normal; margin-right: 0.35em;
+  color: color-mix(in srgb, var(--mint) 45%, var(--ink));
+}
+.lb-roll .wt b { font-weight: 400; color: color-mix(in srgb, var(--bluebell) 40%, var(--ink)); }
+@media (prefers-color-scheme: dark) {
+  .lb-roll .wt i { color: var(--mint); }
+  .lb-roll .wt b { color: var(--bluebell); }
+}
+
+/* ── archive page: the shelf + the log ── */
+.arch-kinds { display: flex; flex-wrap: wrap; gap: 9px; }
+.arch-kind { display: inline-flex; align-items: center; gap: 5px; }
+.arch-kind b {
+  font-family: var(--mono2); font-size: 0.62rem; font-weight: 700;
+  font-variant-numeric: tabular-nums; color: var(--muted-text);
+}
+.arch-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 15px; }
+.arch-list li {
+  border: 1px dashed var(--rule); border-radius: 8px; padding: 11px 12px;
+  background: var(--slot-bg);
+}
+.arch-thread {
+  margin: 7px 0 0; font-family: var(--mono2); font-size: 0.58rem;
+  letter-spacing: 0.02em; color: var(--muted-text);
+}
+.arch-thread span { color: color-mix(in srgb, var(--bluebell) 40%, var(--ink)); margin-right: 0.3em; }
+@media (prefers-color-scheme: dark) { .arch-thread span { color: var(--bluebell); } }
+
+/* ── post footer: where this one sits in the archive ── */
+.post-tax {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  margin: 0 0 6px;
+}
+.post-thread {
+  margin: 0; font-size: 0.78rem; line-height: 1.6; color: var(--muted-text);
+}
+.post-thread b { font-family: var(--disp); color: var(--sakura); font-weight: 600; }
