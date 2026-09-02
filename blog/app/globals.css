@@ -650,19 +650,85 @@ a, a *, button, [role="button"], summary, label {
   position: fixed; inset: 0; z-index: 200;
   background: rgba(10, 4, 18, 0.62); backdrop-filter: blur(3px);
 }
+/* centred and sized to its content up to a cap, so a six-card panel does not
+   sit in a screenful of dead space while a long one still fills the viewport */
 .win-max {
-  position: fixed; inset: 5vh 5vw; z-index: 210;
+  position: fixed; z-index: 210;
+  top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: min(92vw, 1500px); max-height: 90vh;
   display: flex; flex-direction: column;
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
 }
 .win-max > .win-bar { flex: 0 0 auto; }
 .win-max > .win-body {
-  flex: 1 1 auto; overflow-y: auto;
+  flex: 0 1 auto; overflow-y: auto;
   max-height: none; padding: 22px clamp(22px, 5vw, 60px);
 }
-/* a maximized panel has the room to drop the inner scroll boxes */
-.win-max .lb-threads, .win-max .lb-green { gap: 22px; }
 body.win-locked { overflow: hidden; }
+
+/* ── maximized layouts ──────────────────────────────────────────────────
+   Maximizing has to buy the reader something. The compact panels are
+   squeezed into a three-column grid and lean on inner scroll boxes; with
+   the whole viewport they get real columns and the scroll boxes go away.
+   ── */
+.win-body-max { font-size: 1.02rem; }
+.win-body-max .win-note { font-size: 0.85rem; margin-bottom: 16px; }
+/* the nudge that tells you the button does something is redundant once used */
+.win-body-max .win-hint { display: none; }
+
+/* projects: a cramped rail list becomes a real card grid */
+.win-body-max .lb-projlist {
+  display: grid; gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+}
+.win-body-max .lb-projlist li { border-bottom: 0; padding-bottom: 0; }
+.win-body-max .lb-projlist .desc { font-size: 0.86rem; }
+
+/* the reading lists get columns instead of a 20rem scroll box */
+.win-body-max .lb-roll { display: block; columns: 2; column-gap: 34px; }
+@media (min-width: 1500px) { .win-body-max .lb-roll { columns: 3; } }
+.win-body-max .lb-roll li { break-inside: avoid; margin-bottom: 11px; }
+
+.win-body-max .lb-threads-max {
+  columns: 2; column-gap: 30px; display: block;
+}
+@media (max-width: 1100px) { .win-body-max .lb-threads-max { columns: 1; } }
+.win-body-max .lb-threads-max .thr { break-inside: avoid; margin-bottom: 14px; }
+
+.win-body-max .lb-shrine { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.win-body-max .lb-green { gap: 34px; }
+.win-body-max .lb-cur { gap: 26px; }
+
+/* the "latest transmissions" list reads as a grid of cards when it has room */
+.win-body-max .win-scroll, .win-max .win-scroll { max-height: none; }
+.win-body-max > ul:not([class]) {
+  display: grid; gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+}
+
+/* chips get room to be legible rather than crammed */
+.win-body-max .fave-cliques .clq { font-size: 0.72rem; padding: 6px 10px; }
+.win-body-max .lb-stampwall img { transform: scale(1.15); }
+
+/* the maximized about reads like a page, because it is one */
+.about-prose { max-width: 62ch; margin: 0 auto; }
+.about-prose .lead {
+  font-family: var(--disp); font-size: 1.05rem; line-height: 1.6;
+  color: var(--sakura); margin: 0 0 22px;
+}
+.about-prose section { margin-bottom: 22px; }
+.about-prose h2 {
+  font-family: var(--disp); font-weight: 700; font-size: 1.05rem;
+  color: var(--sakura); margin: 0 0 7px; letter-spacing: 0.02em;
+}
+.about-prose p { margin: 0 0 11px; line-height: 1.75; color: var(--foreground); }
+
+/* small nudge next to a control that does more than it looks like */
+.win-hint {
+  font-family: var(--mono2); font-size: 0.56rem; letter-spacing: 0.04em;
+  color: var(--muted-text); opacity: 0.75; white-space: nowrap;
+}
+@media (pointer: coarse) { .win-hint { display: none; } }
 
 /* ── "you closed some windows" chip ──
    bottom-RIGHT on purpose: .lb-player docks bottom-left, and though the player
@@ -1279,24 +1345,100 @@ body.win-locked { overflow: hidden; }
   .lb-roll .wt b { color: var(--bluebell); }
 }
 
-/* ── archive page: the shelf + the log ── */
-.arch-kinds { display: flex; flex-wrap: wrap; gap: 9px; }
-.arch-kind { display: inline-flex; align-items: center; gap: 5px; }
-.arch-kind b {
-  font-family: var(--mono2); font-size: 0.62rem; font-weight: 700;
-  font-variant-numeric: tabular-nums; color: var(--muted-text);
+/* ── archive page: the filter and the log ──────────────────────────────
+   The old version was a flat cloud of fifty grey strings. Tags carry their
+   family's accent now and are the control surface, not decoration. ── */
+.arch-filter {
+  display: grid; gap: 9px; margin-bottom: 18px;
+  padding-bottom: 14px; border-bottom: 1px dashed var(--rule);
 }
-.arch-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 15px; }
+.arch-row { display: grid; gap: 5px; }
+@media (min-width: 640px) {
+  .arch-row { grid-template-columns: 6.6rem 1fr; align-items: baseline; gap: 10px; }
+}
+.arch-fam {
+  font-family: var(--mono2); font-size: 0.55rem; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--muted-text); cursor: help;
+  padding-top: 3px;
+}
+.arch-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+
+/* the chip itself — one control, three states */
+.tagchip {
+  display: inline-flex; align-items: center; gap: 0.4em; cursor: pointer;
+  font-family: var(--mono2); font-size: 0.6rem; letter-spacing: 0.02em;
+  padding: 3px 7px; border-radius: 4px; font-weight: 500;
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--panel-brd));
+  border-left: 3px solid color-mix(in srgb, var(--accent) 72%, transparent);
+  background: color-mix(in srgb, var(--accent) 9%, var(--slot-bg));
+  color: color-mix(in srgb, var(--accent) 38%, var(--ink));
+  transition: background 0.12s ease, transform 0.12s ease, color 0.12s ease;
+}
+@media (prefers-color-scheme: dark) {
+  .tagchip { color: color-mix(in srgb, var(--accent) 72%, #fff); }
+}
+.tagchip:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 22%, var(--slot-bg));
+  transform: translateY(-1px);
+}
+.tagchip:focus-visible { outline: 2px solid var(--deep-pink); outline-offset: 2px; }
+.tagchip b {
+  font-weight: 400; font-size: 0.9em; opacity: 0.5;
+  font-variant-numeric: tabular-nums;
+}
+.tagchip i { font-style: normal; font-size: 1.05em; line-height: 1; }
+/* selected */
+.tagchip[data-on] {
+  background: color-mix(in srgb, var(--accent) 78%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 90%, transparent);
+  color: #1c0a18; font-weight: 700;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.tagchip[data-on] b { opacity: 0.7; }
+/* the archive has nothing under that combination */
+.tagchip:disabled {
+  opacity: 0.3; cursor: not-allowed; border-left-color: var(--panel-brd);
+  text-decoration: line-through;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tagchip { transition: none; }
+  .tagchip:hover:not(:disabled) { transform: none; }
+}
+
+.arch-status {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin-top: 5px; font-family: var(--mono2); font-size: 0.6rem;
+  color: var(--muted-text);
+}
+.arch-status b { color: var(--sakura); font-size: 1.15em; }
+.arch-clear {
+  font-family: var(--mono2); font-size: 0.6rem; cursor: pointer;
+  padding: 3px 9px; border-radius: 4px; color: var(--deep-pink);
+  border: 1px solid color-mix(in srgb, var(--deep-pink) 45%, transparent);
+  background: transparent;
+}
+.arch-clear:hover { background: color-mix(in srgb, var(--deep-pink) 16%, transparent); }
+
+.arch-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 .arch-list li {
-  border: 1px dashed var(--rule); border-radius: 8px; padding: 11px 12px;
+  border: 1px dashed var(--rule); border-radius: 8px; padding: 12px 13px;
   background: var(--slot-bg);
 }
+/* a post's own tags are the same control — click one to filter by it */
+.arch-posttags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.tagchip.mini { font-size: 0.54rem; padding: 2px 6px; border-left-width: 2px; }
+
 .arch-thread {
-  margin: 7px 0 0; font-family: var(--mono2); font-size: 0.58rem;
+  margin: 8px 0 0; font-family: var(--mono2); font-size: 0.58rem;
   letter-spacing: 0.02em; color: var(--muted-text);
 }
 .arch-thread span { color: color-mix(in srgb, var(--bluebell) 40%, var(--ink)); margin-right: 0.3em; }
 @media (prefers-color-scheme: dark) { .arch-thread span { color: var(--bluebell); } }
+
+.arch-empty {
+  text-align: center; padding: 26px 10px; margin: 0;
+  font-style: italic; color: var(--muted-text);
+}
 
 /* ── post footer: where this one sits in the archive ── */
 .post-tax {

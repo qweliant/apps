@@ -15,12 +15,20 @@ import { useWindows } from "./WindowManager";
 export default function Win({
   title,
   children,
+  maxChildren,
   className = "",
   bodyClassName = "win-body",
   id,
 }: {
   title: ReactNode;
   children: ReactNode;
+  /**
+   * What this panel shows when it is maximized. Maximizing should buy the
+   * reader something — the full text, a wider layout, detail the compact
+   * panel had to drop — not just the same content at a larger size. Panels
+   * that genuinely have nothing more to give omit it and simply get the room.
+   */
+  maxChildren?: ReactNode;
   className?: string;
   bodyClassName?: string;
   id?: string;
@@ -102,8 +110,11 @@ export default function Win({
             </button>
           </span>
         </div>
-        <div className={bodyClassName} hidden={collapsed}>
-          {children}
+        <div
+          className={`${bodyClassName}${maximized ? " win-body-max" : ""}`}
+          hidden={collapsed}
+        >
+          {maximized && maxChildren ? maxChildren : children}
         </div>
       </section>
     </>

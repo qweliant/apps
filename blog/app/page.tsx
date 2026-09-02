@@ -20,6 +20,7 @@ import VisitorCounter from "./components/VisitorCounter";
 import Newsletter from "./components/Newsletter";
 import KindChip from "./components/KindChip";
 import { listPublicAssets } from "@/lib/assets";
+import { aboutSections } from "@/lib/about";
 
 type Project = {
   title: string;
@@ -356,6 +357,55 @@ function Ripeness({ stage }: { stage: number }) {
 }
 
 /**
+ * One thread. Collapsed by default in the compact panel so five chains fit;
+ * maximized, every chain is open at once and the beats read straight through
+ * as a single argument, which is the whole reason to blow the panel up.
+ */
+function ThreadChain({
+  thread,
+  open,
+}: {
+  thread: Awaited<ReturnType<typeof getThreads>>[number];
+  open: boolean;
+}) {
+  return (
+    <details
+      className="thr"
+      open={open}
+      style={{ "--accent": thread.accent } as CSSProperties}
+    >
+      <summary className="thr-h">
+        <span className="thr-em" aria-hidden>
+          {thread.emblem}
+        </span>
+        {thread.name}
+        <span className="thr-n">{thread.posts.length} posts</span>
+      </summary>
+      <p className="thr-blurb">{thread.blurb}</p>
+      <ol className="thr-chain">
+        {thread.posts.map((post, i) => (
+          <li key={post.slug}>
+            <span className="step" aria-hidden>
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <div className="body">
+              <Link href={`/posts/${post.slug}`} className="t">
+                {post.title}
+              </Link>
+              <span className="yr">
+                {post.date ? new Date(post.date).getFullYear() : ""}
+              </span>
+              <p className="beat">{post.beat}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      {thread.open && <p className="thr-open">◌ {thread.open}</p>}
+    </details>
+  );
+}
+
+/**
  * A "stuff i like" panel. Each category carries its own accent from the site
  * palette, threaded to the chips as --accent so the six boxes read as six
  * distinct collections instead of six identical grey lists.
@@ -600,48 +650,31 @@ export default async function Home() {
             </p>
           </Win>
 
-          <Win id="threads" title={<>⛓ threads</>}>
+          <Win
+            id="threads"
+            title={<>⛓ threads</>}
+            maxChildren={
+              <>
+                <p className="win-note">
+                  every chain open at once. read straight down and it is one
+                  long argument i did not know i was making. ₊˚⊹
+                </p>
+                <div className="lb-threads lb-threads-max">
+                  {postThreads.map((t) => (
+                    <ThreadChain key={t.id} thread={t} open />
+                  ))}
+                </div>
+              </>
+            }
+          >
             <p className="win-note">
               posts that build on one another, in the order they were written.
               read the beats down the rail and you get the argument without me.
-              ₊˚⊹
+              ₊˚⊹ <span className="win-hint">□ opens all of them at once</span>
             </p>
             <div className="lb-threads">
               {postThreads.map((t, i) => (
-                <details
-                  key={t.id}
-                  className="thr"
-                  open={i === 0}
-                  style={{ "--accent": t.accent } as CSSProperties}
-                >
-                  <summary className="thr-h">
-                    <span className="thr-em" aria-hidden>
-                      {t.emblem}
-                    </span>
-                    {t.name}
-                    <span className="thr-n">{t.posts.length} posts</span>
-                  </summary>
-                  <p className="thr-blurb">{t.blurb}</p>
-                  <ol className="thr-chain">
-                    {t.posts.map((post, i) => (
-                      <li key={post.slug}>
-                        <span className="step" aria-hidden>
-                          {String(i + 1).padStart(2, "0")}
-                        </span>
-                        <div className="body">
-                          <Link href={`/posts/${post.slug}`} className="t">
-                            {post.title}
-                          </Link>
-                          <span className="yr">
-                            {post.date ? new Date(post.date).getFullYear() : ""}
-                          </span>
-                          <p className="beat">{post.beat}</p>
-                        </div>
-                      </li>
-                    ))}
-                  </ol>
-                  {t.open && <p className="thr-open">◌ {t.open}</p>}
-                </details>
+                <ThreadChain key={t.id} thread={t} open={i === 0} />
               ))}
             </div>
           </Win>
@@ -690,13 +723,36 @@ export default async function Home() {
 
         {/* left rail — identity + projects box */}
         <div className="lb-col lb-rail-l">
-          <Win title={<>✎ about.txt</>}>
+          <Win
+            title={<>✎ about.txt</>}
+            maxChildren={
+              <div className="about-prose">
+                <p className="lead">
+                  engineer, gardener, one piece truther. i build local-first
+                  tools, grow hibiscus, and write essays you can&apos;t quite
+                  categorize.
+                </p>
+                {aboutSections.map((sec) => (
+                  <section key={sec.title}>
+                    <h2>{sec.title}</h2>
+                    {sec.body.map((para, i) => (
+                      <p key={i}>{para}</p>
+                    ))}
+                  </section>
+                ))}
+                <p className="win-note mt-4 mb-0">
+                  <Link href="/about">→ this on its own page</Link>
+                </p>
+              </div>
+            }
+          >
             <p className="text-sm m-0 text-[var(--foreground)]">
               engineer, gardener, one piece truther. i build local-first tools,
               grow hibiscus, and write essays you can&apos;t quite categorize.
             </p>
             <p className="win-note mt-2 mb-0">
-              <Link href="/about">→ more about me</Link>
+              <Link href="/about">→ more about me</Link>{" "}
+              <span className="win-hint">or hit □ to read it right here</span>
             </p>
           </Win>
 

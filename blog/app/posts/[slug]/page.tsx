@@ -9,6 +9,7 @@ import LatencyBench from "@/app/components/LatencyBench";
 import Win from "@/app/components/Win";
 import KindChip from "@/app/components/KindChip";
 import { getAllPosts, getThreads } from "@/lib/functions";
+import { familyOf } from "@/lib/taxonomy";
 
 // Components available to every post's MDX.
 const mdxComponents = { PretextEditor, LatencyBench };
@@ -85,10 +86,18 @@ export default async function Page({ params }: { params: PostParams }) {
             >
               <div className="post-tax">
                 <KindChip kind={post.kind} />
+                {/* a tag is a way back into the archive, not a label */}
                 {post.tags.map((tag) => (
-                  <span key={tag} className="tx-tag">
-                    #{tag}
-                  </span>
+                  <Link
+                    key={tag}
+                    href={`/posts?tag=${encodeURIComponent(tag)}`}
+                    className="tagchip mini"
+                    style={
+                      { ["--accent" as string]: familyOf(tag).accent } as React.CSSProperties
+                    }
+                  >
+                    {tag}
+                  </Link>
                 ))}
               </div>
               {thread && step >= 0 && (
