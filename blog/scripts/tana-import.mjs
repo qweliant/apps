@@ -331,7 +331,31 @@ const parseDateToIso = (raw) => {
   return new Date().toISOString();
 };
 
-const renderFrontmatter = ({ title, dateIso, objectId }) =>
+/**
+ * Categorization block (see lib/taxonomy.ts). Emitted on every import so a new
+ * post lands classified instead of silently defaulting to an untagged essay
+ * outside every thread. Pass --kind/--tags/--blurb/--thread to set it at import
+ * time; otherwise it comes out with a TODO you can fill in.
+ */
+const renderTaxonomy = ({ kind, tags, blurb, thread, threadOrder }) => {
+  const lines = [
+    "",
+    "# \u2500\u2500 categorization \u2500\u2500 (see lib/taxonomy.ts)",
+    `kind: ${escYaml(kind || "essay")}`,
+    `tags: [${(tags || []).map(escYaml).join(", ")}]`,
+    `blurb: ${escYaml(blurb || "")}`,
+  ];
+  if (!kind || !tags?.length || !blurb) {
+    lines.push("# TODO: set kind/tags/blurb above before publishing");
+  }
+  if (thread) {
+    lines.push(`thread: ${escYaml(thread)}`);
+    lines.push(`threadOrder: ${threadOrder ?? 1}`);
+  }
+  return lines;
+};
+
+const renderFrontmatter = ({ title, dateIso, objectId, taxonomy }) =>
   [
     "---",
     `title: ${escYaml(title)}`,
@@ -352,6 +376,7 @@ const renderFrontmatter = ({ title, dateIso, objectId }) =>
     `    objectId: ${escYaml(objectId)}`,
     `    value: ""`,
     `    boolean: false`,
+    ...renderTaxonomy(taxonomy ?? {}),
     "---",
   ].join("\n");
 
@@ -360,9 +385,20 @@ const main = async () => {
   const inputPath = args.find((a) => !a.startsWith("--"));
   const skipFootnotes = args.includes("--no-footnotes");
   const refreshMeta = args.includes("--refresh-meta");
+  const flag = (name) =>
+    args.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
+  const taxonomy = {
+    kind: flag("kind"),
+    tags: flag("tags")?.split(",").map((t) => t.trim()).filter(Boolean),
+    blurb: flag("blurb"),
+    thread: flag("thread"),
+    threadOrder: flag("threadOrder") ? Number(flag("threadOrder")) : undefined,
+  };
 
   if (!inputPath) {
-    console.error("Usage: pnpm blog:import <path-to-tana-markdown-dump> [--no-footnotes] [--refresh-meta]");
+    console.error("Usage: pnpm blog:import <path-to-tana-markdown-dump> [--no-footnotes] [--refresh-meta]\n" +
+        "         [--kind=essay|rant|review|build|note] [--tags=a,b,c] [--blurb=\"...\"]\n" +
+        "         [--thread=<thread-id> --threadOrder=<n>]");
     process.exit(1);
   }
 
@@ -419,7 +455,7 @@ const main = async () => {
   }
 
   const output =
-    renderFrontmatter({ title, dateIso, objectId }) +
+    renderFrontmatter({ title, dateIso, objectId, taxonomy }) +
     "\n\n" +
     `# ${title}\n\n` +
     body +
