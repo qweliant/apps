@@ -73,22 +73,10 @@ export default function RootLayout({
             </Link>
             <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
               <Link
-                href="/#garden"
-                className="lb-navlink"
-              >
-                Garden
-              </Link>
-              <Link
                 href="/fotos"
                 className="lb-navlink"
               >
                 Fotos
-              </Link>
-              <Link
-                href="mailto:qwelian@tutanota.com"
-                className="lb-navlink"
-              >
-                Contact
               </Link>
               <Link
                 href="/posts"

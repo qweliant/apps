@@ -1212,8 +1212,7 @@ body.win-locked { overflow: hidden; }
 }
 
 /* ── the greenhouse: seedlings (unripe) vs taken root (defensible) ── */
-.lb-green { display: grid; gap: 16px; }
-@media (min-width: 640px) { .lb-green { grid-template-columns: 1fr 1fr; gap: 18px; } }
+.lb-green { display: grid; gap: 18px; }
 .lb-green .bed { display: grid; gap: 4px; align-content: start; }
 .lb-green .bed-h {
   display: flex; align-items: baseline; gap: 0.45em; margin: 0;
@@ -1227,10 +1226,8 @@ body.win-locked { overflow: hidden; }
 .lb-green .bed-sub {
   margin: 0 0 7px; font-size: 0.68rem; font-style: italic; color: var(--muted-text);
 }
-/* the rooted bed gets a rule between the two beds on wide screens */
-@media (min-width: 640px) {
-  .lb-green .bed.rooted { border-left: 1px dashed var(--rule); padding-left: 18px; }
-}
+/* the beds stack as rows; a rule sits between them */
+.lb-green .bed.rooted { border-top: 1px dashed var(--rule); padding-top: 16px; }
 
 /* ripeness pips — how many drafts deep, not decoration */
 .ripeness { display: inline-flex; gap: 2px; margin-left: 0.4em; vertical-align: 1px; }

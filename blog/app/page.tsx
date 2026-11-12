@@ -107,6 +107,24 @@ const seedlings = [
   },
   {
     icon: "🌱",
+    title: "The Web Does Not Seem Mature",
+    note: "bush, engelbart, and nelson's xanadu, then the protocol wars. the web shipped without an ownership primitive, and surveillance became the business model",
+    stage: 2,
+  },
+  {
+    icon: "🌱",
+    title: "Moderation Is Property, Not Speech",
+    note: "you never owned the account, so a ban isn't censorship, it's eviction. meta → reddit → VPNs, one problem at three scales",
+    stage: 1,
+  },
+  {
+    icon: "🌱",
+    title: "How Fluid Can Identity Be",
+    note: "it's great being black. i don't believe in an a priori racial order. but without one, where does the identity go?",
+    stage: 1,
+  },
+  {
+    icon: "🌱",
     title: "SATIRE: The Black Tubi Pipeline",
     note: "when is satire satire? signifyin', Quan Millz, and black media archetypes",
     stage: 1,
@@ -138,7 +156,7 @@ const takenRoot = [
   },
   {
     claim:
-      "power has no throne. so build the institution where emperors get wrecked, not the one where they get elected",
+      "power has no throne, and kings come and go. build institutions that absorb the worst of them, so even when a despot gets elected nothing goes to shit",
     slug: "Emperor_Hostage_Despot",
   },
   {
@@ -148,7 +166,7 @@ const takenRoot = [
   },
   {
     claim:
-      "the individual is the only exception to the statistical rule, and the shadow is the door to it",
+      "jung is right that the mass man is the crisis, and wrong that the individual is an atom. the self/other line is fluid, and the shadow needs a method, not vibes",
     slug: "The_Undiscovered_Self_pt_2",
   },
   {
@@ -229,6 +247,94 @@ const linkRoll = [
     weight: "an open-source safety net",
   },
   {
+    title: "healthcare marketplaces → ad tech",
+    url: "https://techcrunch.com/2026/05/04/us-healthcare-marketplaces-shared-citizenship-and-race-data-with-ad-tech-giants/",
+    note: "almost every state-run insurance exchange piped applications to meta, google, snap. race, zip codes, incarcerated family members. via a pixel",
+    weight: "the commoditization of health data",
+  },
+  {
+    title: "captchas are a cookie farm",
+    url: "https://www.pcgamer.com/gaming-industry/a-2023-study-concluded-captchas-are-a-tracking-cookie-farm-for-profit-masquerading-as-a-security-service-that-made-us-spend-819-billion-hours-clicking-on-traffic-lights-to-generate-nearly-usd1-trillion-for-google/",
+    note: "819 million hours of clicking traffic lights, sold back to you as security. surveillance as the business model, in miniature",
+    weight: "the web does not seem mature",
+  },
+  {
+    title: "xanalogical structure, needed now more than ever",
+    url: "https://xanadu.com.au/ted/XUsurvey/xuDation.html",
+    note: "ted nelson, forty years on, listing exactly what the web broke. bidirectional links, transclusion, getting paid",
+    weight: "the web does not seem mature",
+  },
+  {
+    title: "enshittification",
+    url: "https://www.wired.com/story/tiktok-platforms-cory-doctorow/",
+    note: "doctorow. moderation as an extraction lever, not a safety feature. it isn't incompetence, it's the phase they're in",
+    weight: "moderation is property, not speech",
+  },
+  {
+    title: "code v2",
+    url: "https://codev2.cc/",
+    note: "lessig, free online. code is law, so moderation is architecture, and arguing it as policy never resolves",
+    weight: "moderation is property, not speech",
+  },
+  {
+    title: "content credentials 2.3",
+    url: "https://c2pa.org/the-c2pa-launches-content-credentials-2-3-and-celebrates-5-years-of-impact-across-the-digital-ecosystem/",
+    note: "the C2PA's open provenance standard. where a file came from and how it changed, carried in the file",
+    weight: "digital IP, crypto, and the human factor",
+  },
+  {
+    title: "the crypto anarchist manifesto",
+    url: "https://groups.csail.mit.edu/mac/classes/6.805/articles/crypto/cypherpunks/may-crypto-manifesto.html",
+    note: "tim may, 1988. one of the ideological extremes the essay is trying to get past",
+    weight: "digital IP, crypto, and the human factor",
+  },
+  {
+    title: "open source bait and switch",
+    url: "https://debugagent.com/open-source-bait-and-switch",
+    note: "open source as a weapon between companies. there's a retail word for it: loss leader",
+    weight: "the web does not seem mature",
+  },
+  {
+    title: "the society of the spectacle, illustrated",
+    url: "https://hyperallergic.com/an-illustrated-guide-to-guy-debords-the-society-of-the-spectacle/",
+    note: "debord for people who won't read debord. friendships and feelings turned into images, then sold back",
+    weight: "the web does not seem mature",
+  },
+  {
+    title: "beware trivial inconveniences",
+    url: "https://www.lesswrong.com/posts/reitXJgJXFzKpdKyd/beware-trivial-inconveniences",
+    note: "the great firewall leaks everywhere and still works. you don't have to ban anything if you make it a little annoying",
+    weight: "moderation is property, not speech",
+  },
+  {
+    title: "the oceanstore project",
+    url: "https://oceanstore.cs.berkeley.edu/info/overview.html",
+    note: "berkeley, ~2000. a global store on untrusted servers where anyone can sell capacity. ownership at the infrastructure layer, twenty years before crypto said it",
+    weight: "digital IP, crypto, and the human factor",
+  },
+  {
+    title: "vitalik on network states",
+    url: "https://vitalik.eth.limo/general/2024/04/01/dc.html",
+    note: "crypto's own guy reckoning with where code-as-governance runs out",
+    weight: "digital IP, crypto, and the human factor",
+  },
+  {
+    title: "arendt, men in dark times",
+    url: "https://www.themarginalian.org/2016/04/12/hannah-arendt-men-in-dark-times/",
+    note: "the pariah, and why humanity shows up in friendship, not fraternity. we only humanize the world by talking about it",
+    weight: "how fluid can identity be",
+  },
+  {
+    title: "stewardship of global collective behavior",
+    url: "https://www.pnas.org/doi/10.1073/pnas.2025764118",
+    note: "PNAS. we're rewiring how billions of people behave with no science of it. collective behavior as a crisis discipline",
+  },
+  {
+    title: "league of entropy",
+    url: "https://blog.cloudflare.com/league-of-entropy/",
+    note: "a public randomness beacon nobody owns. drand is what memento mori leans on",
+  },
+  {
     title: "dougengelbart.org",
     url: "https://www.dougengelbart.org/content/view/138",
     note: "augmenting human intelligence, 1962",
@@ -300,10 +406,14 @@ const shrine = [
 ];
 
 const updates = [
-  { d: "07.27.26", t: "packed the whole broadcast into one dense grid" },
-  { d: "07.25.26", t: "merged the garden into the home broadcast" },
-  { d: "07.24.26", t: 'ported "I Over Engineered a Journal" tana → mdx' },
-  { d: "07.04.26", t: "fresh fotos roll + canvas essay" },
+  { d: "11.09.26", t: "opened a fanfic draft. no, you can't read it yet" },
+  { d: "10.26.26", t: "shipped downtime — a d&d downtime planner for my table" },
+  { d: "10.21.26", t: "spike lee series: crooklyn → clockers → girl 6" },
+  { d: "10.04.26", t: "prosemirror-pretext 0.3.0 — touch, IME, marks survive copy/paste" },
+  { d: "09.01.26", t: "the window chrome got real + tags are a filter now" },
+  { d: "08.16.26", t: "ideation trace: tana + git → a searchable map of where ideas came from" },
+  { d: "08.11.26", t: "built a distributed-systems deep-dive curriculum in tana" },
+  { d: "08.01.26", t: "libraw 0.3.0 — camera RAW decoding on the BEAM" },
   { d: "02.20.25", t: "site established. hello world ✦" },
 ];
 
@@ -596,7 +706,7 @@ export default async function Home() {
 
           <Win title={<>⌱ the greenhouse</>}>
             <p className="win-note">
-              two beds. on the left, shapes i keep turning over. on the right,
+              two beds. up top, shapes i keep turning over. below,
               the ones i turned over long enough to say flat out — the post is
               the receipt. ⋆｡°✩
             </p>
@@ -826,6 +936,10 @@ export default async function Home() {
         <div className="lb-col lb-rail-r">
           <Win title={<>✉ subscribe</>}>
             <Newsletter />
+            <p className="win-note mt-2 mb-0">
+              or just write me →{" "}
+              <a href="mailto:qwelian@tutanota.com">qwelian@tutanota.com</a>
+            </p>
           </Win>
 
           <FaveWin emblem="◍" name="snacks" accent="var(--peach)" items={snacks} />
