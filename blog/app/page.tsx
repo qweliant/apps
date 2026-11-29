@@ -706,9 +706,7 @@ export default async function Home() {
 
           <Win title={<>⌱ the greenhouse</>}>
             <p className="win-note">
-              two beds. up top, shapes i keep turning over. below,
-              the ones i turned over long enough to say flat out — the post is
-              the receipt. ⋆｡°✩
+              gather round now ⋆｡°✩
             </p>
             <div className="lb-green">
               <div className="bed">
@@ -716,7 +714,7 @@ export default async function Home() {
                   <span aria-hidden>🌱</span> seedlings
                   <span className="bed-n">{seedlings.length}</span>
                 </h3>
-                <p className="bed-sub">still a shape, not an argument.</p>
+                <p className="bed-sub">still cooking, not an argument.</p>
                 <ul className="lb-seed">
                   {seedlings.map((s) => (
                     <li key={s.title}>
@@ -734,7 +732,7 @@ export default async function Home() {
 
               <div className="bed rooted">
                 <h3 className="bed-h">
-                  <span aria-hidden>🌳</span> taken root
+                  <span aria-hidden>🌳</span> rooted
                   <span className="bed-n">{takenRoot.length}</span>
                 </h3>
                 <p className="bed-sub">i will defend the sentence.</p>
@@ -778,8 +776,7 @@ export default async function Home() {
             }
           >
             <p className="win-note">
-              posts that build on one another, in the order they were written.
-              read the beats down the rail and you get the argument without me.
+              posts that build on one another
               ₊˚⊹ <span className="win-hint">□ opens all of them at once</span>
             </p>
             <div className="lb-threads">
@@ -791,7 +788,7 @@ export default async function Home() {
 
           <Win title={<>⌘ link roll</>} bodyClassName="win-body win-scroll">
             <p className="win-note">
-              places that informed the way i think. where one of them is
+              ✧ places that informed the way i think. where one of them is
               actually holding up something i said here, it says so underneath.
               click around, donate where you can. ✧
             </p>
@@ -816,8 +813,7 @@ export default async function Home() {
 
           <Win title={<>✿ the shrine</>} bodyClassName="win-body win-scroll">
             <p className="win-note">
-              people, works, and living things that have earned permanent rent
-              in my head.
+              people, works, and living things that stay on my mind rent free.
             </p>
             <ul className="lb-shrine">
               {shrine.map((s) => (
@@ -839,8 +835,8 @@ export default async function Home() {
               <div className="about-prose">
                 <p className="lead">
                   engineer, gardener, one piece truther. i build local-first
-                  tools, grow hibiscus, and write essays you can&apos;t quite
-                  categorize.
+                  tools, grow hibiscus, and write a few paragraphs you can&apos;t quite
+                  categorize every other year or so.
                 </p>
                 {aboutSections.map((sec) => (
                   <section key={sec.title}>

@@ -103,41 +103,39 @@ export type Thread = {
 export const threads: Thread[] = [
   {
     id: "map-ate-the-nation",
-    name: "the map ate the nation",
+    name: "ya appetite bigger than ya stomach",
     blurb:
-      "started with me and Zo arguing about whether the AI gon' revolt on us. ended up somewhere else entirely. three posts, nine months apart, and i did not clock they were one argument until the third one started citing the other two by name.",
+      "started with me and Zo arguing about whether the AI might revolt on us. ended up somewhere else entirely. i did not clock they were one argument until the third one started citing the other two by name.",
     accent: "var(--bluebell)",
     emblem: "◐",
     beats: {
       Dont_Let_the_Medium_Dictate_a_Purpose_for_the_Message:
-        "me and my boy arguing about engineering class hierarchies into AI, which sent me running to McLuhan and Baudrillard. leaves three questions on the table and one rule i am not moving on: a simulation of cognition is not cognition. that is a turtle. you calling it a duck.",
+        "arguing about engineering class hierarchies into AI, which sent me to McLuhan and Baudrillard. leaves three questions on the table and one rule i am not moving on: a simulation of cognition is not cognition. that is a turtle. you calling it a duck.",
       Emperor_Hostage_Despot:
-        "so i take those same questions to the state instead of the machine. if a medium shapes a mind, what happens when the medium is a whole nation? turns out there is no throne to sit on — power bubbles up from below, Foucault said it twice — and we still keep volunteering for a daddy.",
+        "so i take those same questions to the state instead of the machine. if a medium shapes a mind, what happens when the medium is a whole nation? turns out there is no throne to sit on and power bubbles up from below. Our modern despots are reality TV stars and internet influencers. the state is a simulation of the mass media, and the people are a simulation of the that image.",
       Where_to_go_from_here:
         "the one where i finally answer. perception is virtual, and i do mean virtual, not fake. technology is what is left over when you map lived experience onto a medium. and the myth of the state is load-bearing, which is exactly why the despot keeps working on us.",
     },
   },
   {
     id: "self-vs-mass",
-    name: "the self against the mass",
+    name: "they not like us but we not us and they not them so who am i and how did you get here ",
     blurb:
       "jung's crisis of the west, in two parts. the state takes a cut of you, the church takes a cut of you, and you have to go find whatever is left.",
     accent: "var(--lavender)",
     emblem: "✵",
     beats: {
       The_Undiscovered_Self_pt_1:
-        "names the problem and gives it a name i cannot shake: mass man. what is left of a person after both institutions take their piece. jung is not being subtle about who did this.",
+        "names the problem as the mass man. what is left of a person after institutions circumscribe their piece in the individual. the shadow is the part of you that is not for sale, and it is the part of you that is most dangerous to the state.",
       The_Undiscovered_Self_pt_2:
-        "the way back out, and what it costs. the shadow is the door, and the price of admission is admitting you are capable of evil. nobody wants that ticket. that is the whole problem.",
+        "the way back out, and what it costs. the shadow can open a place to a kind of personal understanding. the price of admission is accepting you are capable of being in the wrong. groups don't want to fully buy into that. that is the whole problem.",
     },
-    open:
-      "pt. 3 is stuck. jung got me to the shadow but not to what a whole people does with one — History as a System is sitting on my desk waiting on me.",
   },
   {
     id: "who-gets-to-be-a-person",
     name: "who gets to be a person",
     blurb:
-      "four years of me arguing with books about race, inheritance, and what institutions actually do. watch the tone slide from polite note-taking to me telling a behavioral geneticist to beat it.",
+      "four years of me arguing with no one about genetics, freedom, choice, and what institutions actually do.",
     accent: "var(--deep-pink)",
     emblem: "❋",
     beats: {
@@ -153,18 +151,18 @@ export const threads: Thread[] = [
   },
   {
     id: "freedom-and-its-cost",
-    name: "freedom, and what it costs",
+    name: "freedom and what it costs",
     blurb:
-      "three months in 2022 where every single thing i picked up was about somebody burning something down and having a reason for it.",
+      "three months in 2022 where every single thing i picked up was about somebody burning something down. i won't do it but you should.",
     accent: "var(--peach)",
     emblem: "☄︎",
     beats: {
       a_gift:
-        "eren chasing freedom past the point where anybody is left to be free in. what i regret is not empathizing with the kid sooner. still think he a sigma idiot though.",
+        "eren chasing freedom past the point where most people die. what i regret is not empathizing with him sooner. still think he a sigma idiot though.",
       What_Shines:
-        "mishima's acolyte torches the pavilion, and the question stops being literary. can an act of destruction be virtuous? beauty arrives late for that boy, and it arrives late for me too.",
+        "mishima's acolyte torches the golden pavilion. the question stops being literary. can an act of destruction be virtuous? beauty arrives late for that boy. totally get the vibe that the author could commit seppuku, though.",
       Rules_for_Radicals:
-        "drops the literature entirely and looks at mill towns. power does not give itself up. the south is still paying for that and my grandmother's lungs are the receipt.",
+        "drops the literature entirely and looks at mill towns. power does not give itself up. the south is still paying for that.",
     },
   },
   {
